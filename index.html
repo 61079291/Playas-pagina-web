@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 10 Mejores Playas de El Salvador</title>
+  <style>
+    /* ----------------------------------------------------
+       PALETA DE COLORES Y VARIABLES
+       Pink: #FF84BA | Green: #BBDC12 | Yellow: #FFDF82
+       Blue: #99C2FF | Cream: #FFEBD3
+    ---------------------------------------------------- */
+    :root {
+      --color-pink: #FF84BA;
+      --color-green: #BBDC12;
+      --color-yellow: #FFDF82;
+      --color-blue: #99C2FF;
+      --color-cream: #FFEBD3;
+      --color-text: #2D3142;
+      --color-white: #FFFFFF;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-cream);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    /* --- NAVEGACIÓN --- */
+    header {
+      background-color: var(--color-white);
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--color-pink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      background-color: var(--color-green);
+      color: var(--color-text);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--color-text);
+      font-weight: 600;
+      margin-left: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--color-pink);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      background: linear-gradient(135deg, rgba(153, 194, 255, 0.8) 0%, rgba(255, 132, 186, 0.85) 100%),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+      color: var(--color-white);
+      text-align: center;
+      padding: 6rem 1.5rem;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto 2.5rem auto;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .btn-hero {
+      display: inline-block;
+      background-color: var(--color-green);
+      color: var(--color-text);
+      padding: 1rem 2.5rem;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      background-color: var(--color-yellow);
+    }
+
+    /* --- CONTENEDOR PRINCIPAL --- */
+    .container {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 3rem;
+      color: var(--color-text);
+    }
+
+    /* --- GRID DE TARJETAS --- */
+    .beach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .beach-card {
+      background-color: var(--color-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .beach-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .img-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .beach-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-bottom: 5px solid var(--color-blue);
+      transition: transform 0.5s;
+    }
+
+    .beach-card:hover .beach-img {
+      transform: scale(1.06);
+    }
+
+    /* Colores dinámicos en los bordes inferiores de las fotos */
+    .beach-card:nth-child(2n) .beach-img { border-bottom-color: var(--color-pink); }
+    .beach-card:nth-child(3n) .beach-img { border-bottom-color: var(--color-green); }
+    .beach-card:nth-child(4n) .beach-img { border-bottom-color: var(--color-yellow); }
+
+    .rank-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: var(--color-yellow);
+      color: var(--color-text);
+      font-weight: 800;
+      font-size: 1.1rem;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    .beach-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .beach-content h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .location {
+      font-size: 0.9rem;
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .beach-content p {
+      font-size: 0.95rem;
+      color: #4A4A4A;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      background-color: var(--color-cream);
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .btn-card {
+      display: block;
+      text-align: center;
+      background-color: var(--color-blue);
+      color: var(--color-text);
+      text-decoration: none;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-card:hover {
+      background-color: var(--color-pink);
+      color: var(--color-white);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--color-white);
+      text-align: center;
+      padding: 2.5rem;
+      margin-top: 4rem;
+      border-top: 4px solid var(--color-yellow);
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      header { flex-direction: column; gap: 1rem; }
+      nav a { margin: 0 0.8rem; }
+      .beach-grid { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <div class="logo">
+      SV Beaches <span class="logo-badge">Top 10</span>
+    </div>
+    <nav>
+      <a href="#playas">Playas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Descubre el Paraíso Tropical de El Salvador</h1>
+    <p>Olas de clase mundial, atardeceres mágicos y arena cálida. Explora la guía definitiva del litoral salvadoreño.</p>
+    <a href="#playas" class="btn-hero">Explorar Playas</a>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container" id="playas">
+    <h2 class="section-title">Las 10 Playas Imprescindibles</h2>
+
+    <div class="beach-grid">
+
+      <!-- PLAYA 1 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#1</div>
+          <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa El Tunco" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa El Tunco</h2>
+          <div class="location">📍 La Libertad (Surf City)</div>
+          <p>El epicentro turístico y del surf del país. Destaca por sus formaciones rocosas únicas, increíble ambiente nocturno, restaurantes y ambiente internacional.</p>
+          <div class="tags">
+            <span class="tag">Surf World-Class</span>
+            <span class="tag">Vida Nocturna</span>
+            <span class="tag">Gastronomía</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 2 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#2</div>
+          <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa El Zonte" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa El Zonte</h2>
+          <div class="location">📍 La Libertad</div>
+          <p>Conocida mundialmente como "Bitcoin Beach". Ofrece un ambiente relajado, perfecto para surfistas, nómadas digitales y quienes buscan tranquilidad.</p>
+          <div class="tags">
+            <span class="tag">Bitcoin Beach</span>
+            <span class="tag">Relax & Chill</span>
+            <span class="tag">Surf Point</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 3 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#3</div>
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Costa del Sol" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Costa del Sol</h2>
+          <div class="location">📍 La Paz</div>
+          <p>La franja de playa más extensa del país. Ideal para paseos en lancha, relajarse en hoteles de playa y explorar el impresionante estero de Jaltepeque.</p>
+          <div class="tags">
+            <span class="tag">Extensión Larga</span>
+            <span class="tag">Manglares</span>
+            <span class="tag">Resorts</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 4 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#4</div>
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa Los Cóbanos" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa Los Cóbanos</h2>
+          <div class="location">📍 Sonsonate</div>
+          <p>Playa de arena dorada protegida por un inmenso arrecife de coral. Es el lugar ideal para practicar buceo, snorkel y avistamiento de ballenas en temporada.</p>
+          <div class="tags">
+            <span class="tag">Arrecife Coralino</span>
+            <span class="tag">Snorkel & Buceo</span>
+            <span class="tag">Arena Dorada</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 5 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#5</div>
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa El Sunzal" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa El Sunzal</h2>
+          <div class="location">📍 La Libertad</div>
+          <p>Reconocida entre las mejores playas del mundo para el surf de olas largas. Ofrece atardeceres espectaculares y una vibra marina inigualable.</p>
+          <div class="tags">
+            <span class="tag">Longboard</span>
+            <span class="tag">Atardeceres</span>
+            <span class="tag">Surf Pro</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 6 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#6</div>
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa Las Flores" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa Las Flores</h2>
+          <div class="location">📍 San Miguel (Zona Oriental)</div>
+          <p>Ubicada en el oriente salvadoreño. Una joya rodeada de frondosa vegetación con una de las olas tipo "point break" más perfectas para surfear.</p>
+          <div class="tags">
+            <span class="tag">Oriente Salvadoreño</span>
+            <span class="tag">Surf Paradise</span>
+            <span class="tag">Naturaleza</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 7 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#7</div>
+          <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa Mizata" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa Mizata</h2>
+          <div class="location">📍 La Libertad / Sonsonate</div>
+          <p>Un refugio verde y pacífico. Perfecta para quienes buscan escapar del bullicio urbano, conectarse con la naturaleza y disfrutar de eco-resorts modernos.</p>
+          <div class="tags">
+            <span class="tag">Eco-Resorts</span>
+            <span class="tag">Privacidad</span>
+            <span class="tag">Naturaleza</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 8 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#8</div>
+          <img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa El Espino" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa El Espino</h2>
+          <div class="location">📍 Usulután</div>
+          <p>Famosa por su arena blanca-grisácea y suave, marea apacible y kilómetros de costa donde caminar durante horas sintiendo la brisa marina.</p>
+          <div class="tags">
+            <span class="tag">Aguas Calmas</span>
+            <span class="tag">Caminatas</span>
+            <span class="tag">Familiar</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 9 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#9</div>
+          <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa San Diego" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa San Diego</h2>
+          <div class="location">📍 La Libertad</div>
+          <p>Playa de oleaje suave y amplia franja de arena. Muy popular para alquiler de casas de playa, convivios familiares y deportes de playa.</p>
+          <div class="tags">
+            <span class="tag">Casas de Playa</span>
+            <span class="tag">Oleaje Suave</span>
+            <span class="tag">Deportes</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+      <!-- PLAYA 10 -->
+      <article class="beach-card">
+        <div class="img-wrapper">
+          <div class="rank-badge">#10</div>
+          <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playa El Majahual" class="beach-img">
+        </div>
+        <div class="beach-content">
+          <h2>Playa El Majahual</h2>
+          <div class="location">📍 echo "# Playas-pagina-web" >> README.mdLa Libertad</div>
+          <p>Una de las playas más alegres, concurridas y accesibles. Destaca por sus marisquerías locales a la orilla del mar y ambiente festive constante.</p>
+          <div class="tags">
+            <span class="tag">Popular</span>
+            <span class="tag">Mariscos Frescos</span>
+            <span class="tag">Tradición</span>
+          </div>
+          <a href="#" class="btn-card">Descubrir más</a>
+        </div>
+      </article>
+
+    </div>git
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <p>© 2026 Guía Costera de El Salvador. Diseñado con HTML y CSS.</p>
+  </footer>
+
+</body>
+</html>
